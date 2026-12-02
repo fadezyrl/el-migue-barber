@@ -10,11 +10,27 @@ import "./site-nav.css";
 export const SiteNav = (): ReactElement => {
   const { dictionary, locale, toggleLocale } = useLocale();
   const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const bookingProps = getBookingLinkProps();
 
   useEffect(() => {
+    let lastY = window.scrollY;
+
     const onScroll = (): void => {
-      setSolid(window.scrollY > 24);
+      const y = window.scrollY;
+      const delta = y - lastY;
+
+      setSolid(y > 24);
+
+      if (y <= 24) {
+        setHidden(false);
+      } else if (delta > 6) {
+        setHidden(true);
+      } else if (delta < -6) {
+        setHidden(false);
+      }
+
+      lastY = y;
     };
 
     onScroll();
@@ -24,11 +40,14 @@ export const SiteNav = (): ReactElement => {
 
   const mainLinks = NAV_LINKS.filter((link) => link.href !== "#book");
   const bookLabel = dictionary.nav.book;
+  const navClassName = [solid ? "nav-solid" : "", hidden ? "nav-hidden" : ""]
+    .filter(Boolean)
+    .join(" ") || undefined;
 
   return (
     <nav
       aria-label="Primary"
-      className={solid ? "nav-solid" : undefined}
+      className={navClassName}
     >
       <BrandMark ariaLabel={dictionary.nav.brandAria} />
       <div className="nav-rail">

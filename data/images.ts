@@ -11,5 +11,5 @@ export const IMAGES = {
     w7: "/assets/photo-07.jpg",
     w8: "/assets/photo-08.jpg",
   },
-  barber: "/assets/photo-02.jpg",
+  barber: "/assets/migue.jpg",
 } as const;

@@ -6,7 +6,7 @@ import {
 } from "next/font/google";
 import { LocaleShell } from "@/components/layout/LocaleShell/LocaleShell";
 import { LocaleProvider } from "@/context/LocaleContext";
-import { en } from "@/data/dictionaries/en";
+import { es } from "@/data/dictionaries/es";
 import "./globals.css";
 import "./el-migue.css";
 
@@ -30,14 +30,14 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: en.meta.title,
-  description: en.meta.description,
+  title: es.meta.title,
+  description: es.meta.description,
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${display.variable} ${serif.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

@@ -324,6 +324,14 @@ h3 {
   #me {
     grid-template-columns: 1fr;
   }
+
+  #me .t {
+    order: -1;
+  }
+
+  #me .ph {
+    min-height: 60svh;
+  }
 }
 
 /* booking */

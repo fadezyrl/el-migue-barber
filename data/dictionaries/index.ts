@@ -8,7 +8,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
   ES: es,
 };
 
-export const DEFAULT_LOCALE: Locale = "EN";
+export const DEFAULT_LOCALE: Locale = "ES";
 
 export const getDictionary = (locale: Locale): Dictionary =>
   dictionaries[locale];
