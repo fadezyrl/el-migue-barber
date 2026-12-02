@@ -1,0 +1,14 @@
+.mark {
+  font: 900 20px var(--d);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wht);
+}
+
+footer .mark {
+  font-size: clamp(40px, 10vw, 150px);
+  letter-spacing: 0.04em;
+  display: block;
+  line-height: 0.9;
+  margin-bottom: 36px;
+}

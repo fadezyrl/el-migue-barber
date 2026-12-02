@@ -1,0 +1,135 @@
+#hero {
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding-top: clamp(96px, 12vw, 140px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+  overflow: hidden;
+}
+
+#hero .ph {
+  position: absolute;
+  inset: 0;
+}
+
+#hero .ph.empty {
+  background:
+    radial-gradient(
+      ellipse 55% 50% at 72% 42%,
+      rgba(70, 68, 62, 0.35) 0%,
+      transparent 70%
+    ),
+    linear-gradient(145deg, #1c1d1f 0%, #101112 55%, #0c0d0e 100%);
+}
+
+#hero .ph.empty::before {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 24px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+  max-width: 28ch;
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  color: rgba(133, 133, 133, 0.7);
+}
+
+#hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 17, 18, 0.92) 0%,
+      rgba(16, 17, 18, 0.55) 42%,
+      rgba(16, 17, 18, 0.2) 70%,
+      rgba(16, 17, 18, 0.45) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 17, 18, 0.35) 0%,
+      transparent 28%,
+      rgba(16, 17, 18, 0.55) 72%,
+      var(--obs) 100%
+    );
+  pointer-events: none;
+}
+
+.hero-in {
+  position: relative;
+  z-index: 2;
+  max-width: min(920px, 100%);
+}
+
+.hero-brand {
+  margin-bottom: clamp(18px, 3vw, 28px);
+  font: 900 clamp(14px, 1.4vw, 18px) / 1 var(--d);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--wht);
+}
+
+#hero h1 {
+  font-size: clamp(42px, 7.2vw, 108px);
+  max-width: 11ch;
+  line-height: 0.9;
+}
+
+#hero h1 span {
+  display: block;
+  margin-top: 0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--wht);
+}
+
+#hero .sub {
+  font: italic 400 clamp(18px, 1.8vw, 26px) / 1.35 var(--s);
+  color: var(--ivo);
+  max-width: 34ch;
+  margin: clamp(18px, 2.4vw, 28px) 0 clamp(22px, 3vw, 34px);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  align-items: center;
+}
+
+.hero-actions .loc {
+  margin-left: 0;
+  padding-left: 4px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ste);
+}
+
+@media (min-width: 901px) {
+  .hero-actions .loc {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  #hero {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  #hero h1 {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+
+  #hero .ph.empty::before {
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    max-width: none;
+    margin-left: 0;
+  }
+}

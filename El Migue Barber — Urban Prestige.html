@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Migue Barber — Urban Prestige. The Art of the Cut.</title>
+<meta name="description" content="Precision fades and beard grooming in Lehigh Acres, Florida.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--obs:#101112;--gra:#242424;--ivo:#D8D1C5;--ste:#858585;--wht:#F4F1EB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+--d:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--s:'Instrument Serif',Georgia,serif;--b:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--obs)}
+body{background:var(--obs);color:var(--ivo);font:400 16px/1.65 var(--b);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--wht);outline-offset:4px}
+.pad{padding:0 clamp(20px,5vw,72px)}
+section{position:relative}
+h1,h2,h3{font-family:var(--d);font-weight:900;text-transform:uppercase;line-height:.88;color:var(--wht);letter-spacing:-.01em}
+/* photo slots */
+.ph{position:relative;background:var(--gra);overflow:hidden;background-size:cover;background-position:center}
+.ph::before{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;font:500 12px/1.3 var(--b);color:var(--ste);background:linear-gradient(135deg,#2a2a2a 0%,#1b1c1d 60%);border:1px solid #333}
+.ph.on::before{display:none}
+.rv{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.rv.in{clip-path:inset(0)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.ph:hover img{transform:scale(1.04)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) clamp(20px,5vw,72px) 18px;mix-blend-mode:difference}
+.mark{font:900 20px var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--wht)}
+nav .l{display:flex;gap:28px;font-size:13px;color:var(--wht)}
+@media(max-width:700px){nav .l a:not(.bk){display:none}}
+/* hero */
+#hero{min-height:100svh;display:grid;align-items:end;padding-bottom:56px}
+#hero .ph{position:absolute;inset:0}
+#hero .ph::before{align-items:center;justify-content:center;font-size:13px;text-align:center}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,18,.2),rgba(16,17,18,.15) 35%,var(--obs) 98%)}
+#hero .in{position:relative;z-index:2}
+h1{font-size:clamp(60px,15.5vw,230px);max-width:12ch}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--wht)}
+.sub{font:italic 400 clamp(20px,2.4vw,30px)/1.25 var(--s);color:var(--ivo);max-width:30ch;margin:28px 0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-block;padding:16px 28px;font:700 13px var(--b);letter-spacing:.12em;text-transform:uppercase;background:var(--wht);color:var(--obs);transition:background .3s,color .3s}
+.btn:hover{background:var(--ivo)}
+.btn.o{background:none;color:var(--wht);border:1px solid var(--ste)}.btn.o:hover{border-color:var(--wht)}
+.loc{margin-left:auto;font-size:13px;color:var(--ste)}
+/* signature */
+#sig{padding-top:clamp(90px,14vw,200px);padding-bottom:clamp(60px,10vw,140px);display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+#sig h2{grid-column:1/9;grid-row:1;font-size:clamp(48px,10vw,150px);position:relative;z-index:2}
+#sig .a{grid-column:8/13;grid-row:1/3;aspect-ratio:3/4;margin-top:60px}
+#sig p{grid-column:1/6;grid-row:2;font:400 clamp(20px,2vw,26px)/1.4 var(--s);margin-top:40px;align-self:start}
+#sig small{grid-column:1/6;color:var(--ste);font-size:14px}
+@media(max-width:800px){#sig h2,#sig p,#sig small,#sig .a{grid-column:1/-1;grid-row:auto}#sig .a{margin-top:0}}
+/* craft */
+#craft{background:var(--gra);padding-top:clamp(70px,10vw,140px);padding-bottom:clamp(70px,10vw,140px)}
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);align-items:center;border-top:1px solid #3a3a3a;padding:clamp(22px,3vw,40px) 0}
+.cr:nth-child(even) .ph{order:2}
+.cr .ph{aspect-ratio:16/9;max-width:520px}
+.cr h3{font-size:clamp(40px,7vw,104px)}
+.cr p{font:italic 400 20px var(--s);margin-top:12px;max-width:34ch}
+.px{display:inline-block;margin-top:14px;font-size:13px;color:var(--ste);border-bottom:1px dashed var(--ste);min-width:120px}
+@media(max-width:760px){.cr{grid-template-columns:1fr}.cr:nth-child(even) .ph{order:0}}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.hd h2{font-size:clamp(52px,9vw,130px)}.hd p{max-width:30ch;color:var(--ste);font-size:14px}
+/* work */
+#work{padding-top:clamp(70px,10vw,140px)}
+.gr{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(60px,9vw,130px);gap:14px}
+.gr .ph{height:100%}
+.g1{grid-column:1/6;grid-row:1/6}.g2{grid-column:6/10;grid-row:2/5}.g3{grid-column:10/13;grid-row:1/4}
+.g4{grid-column:6/13;grid-row:5/9}.g5{grid-column:1/6;grid-row:6/10}.g6{grid-column:6/9;grid-row:9/12}.g7{grid-column:9/13;grid-row:9/12}
+@media(max-width:700px){.gr{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gr .ph{grid-column:auto!important;grid-row:auto!important}.g1,.g4{grid-column:1/-1!important;grid-row:span 2!important}}
+.gr .ph::after{content:attr(data-cap);position:absolute;left:14px;top:12px;font-size:12px;color:var(--wht);opacity:0;transition:opacity .4s;z-index:2}
+.gr .ph:hover::after{opacity:1}
+/* experience */
+#exp{padding-top:clamp(90px,12vw,180px);padding-bottom:clamp(60px,8vw,120px)}
+#exp h2{font-size:clamp(40px,8vw,118px);max-width:14ch}
+#exp .ph{position:absolute;right:clamp(20px,5vw,72px);top:20px;width:min(30vw,300px);aspect-ratio:1}
+.st{display:flex;gap:14px;margin-top:48px}.st .ph{flex:1;aspect-ratio:4/5}.st .ph:nth-child(2){margin-top:60px}.st .ph:nth-child(3){margin-top:20px}
+#exp p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--s);max-width:36ch;margin-top:40px;margin-left:auto}
+@media(max-width:700px){#exp .ph.top{display:none}.st .ph:nth-child(n){margin-top:0}.st{flex-direction:column}}
+/* barber */
+#me{display:grid;grid-template-columns:5fr 6fr;min-height:100svh;background:var(--wht);color:var(--obs)}
+#me .ph{min-height:70svh}
+#me .t{padding:clamp(40px,7vw,100px);align-self:center}
+#me h2{color:var(--obs);font-size:clamp(70px,12vw,190px)}
+#me p{font-size:18px;max-width:40ch;margin-top:28px;color:#2c2c2c}
+#me .ph::before{background:#cfc9be;border-color:#bbb;color:#555}
+@media(max-width:760px){#me{grid-template-columns:1fr}}
+/* booking */
+#book{padding-top:clamp(80px,12vw,180px);padding-bottom:clamp(120px,12vw,180px);text-align:center}
+#book h2{font-size:clamp(54px,11vw,170px);max-width:10ch;margin:0 auto 40px}
+.wa{font-size:15px;padding:22px 40px}
+.info{display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(24px,5vw,72px);margin-top:48px;font-size:14px;color:var(--ste)}
+.info b{display:block;color:var(--ivo);font-weight:500}
+.note{margin-top:20px;font-size:12px;color:var(--ste)}
+/* footer */
+footer{border-top:1px solid #333;padding-top:48px;padding-bottom:40px}
+footer .mark{font-size:clamp(40px,10vw,150px);letter-spacing:.04em;display:block;line-height:.9;margin-bottom:36px}
+footer .row{justify-content:space-between;font-size:13px;color:var(--ste);gap:16px 28px}
+footer .row div{display:flex;gap:22px;flex-wrap:wrap}
+/* sticky */
+#stk{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(16,17,18,.92);backdrop-filter:blur(10px);border-top:1px solid #333}
+#stk .btn{width:100%;text-align:center}
+@media(max-width:700px){#stk{display:block}}
+@media(prefers-reduced-motion:reduce){.rv{clip-path:none;transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+
+<nav><a class="mark" href="#hero">El Migue Barber</a>
+<div class="l"><a href="#craft">Craft</a><a href="#work">Work</a><a href="#me">Migue</a><a class="bk" href="#book">Book</a></div></nav>
+
+<section id="hero"><div class="ph" data-slot="hero" data-label="HERO — full-screen portrait of Migue at the chair (from @el_migue_barber_)"></div>
+<div class="in pad"><h1>More than a cut.<span>It’s your identity.</span></h1>
+<p class="sub">Precision fades. Clean finishes. A different standard of barbering.</p>
+<div class="row"><a class="btn wa-l" href="#book">Book your appointment</a><a class="btn o" href="#craft">Explore the experience</a><span class="loc">Lehigh Acres, Florida</span></div></div></section>
+
+<section id="sig" class="pad"><h2>The details make the difference.</h2>
+<div class="ph a rv" data-slot="sig" data-label="Candid of Migue mid-fade, shot close"></div>
+<p>Fades blended until there’s no line to find. Beards shaped to the face they sit on. A cut that’s built around how you carry yourself.</p>
+<small>Fades · Beard grooming · Personal styling — Lehigh Acres, FL</small></section>
+
+<section id="craft" class="pad"><div class="hd"><h2>The craft</h2><p>Five services. Prices are set with Migue directly.</p></div>
+<div class="cr"><div class="ph rv" data-slot="c1" data-label="Close-up: signature fade"></div><div><h3>Signature Fade</h3><p>His standard cut — clean, graduated, finished sharp.</p><span class="px" contenteditable="true">Price — edit</span></div></div>
+<div class="cr"><div class="ph rv" data-slot="c2" data-label="Close-up: skin fade"></div><div><h3>Skin Fade</h3><p>Down to the skin, blended with no visible transition.</p><span class="px" contenteditable="true">Price — edit</span></div></div>
+<div class="cr"><div class="ph rv" data-slot="c3" data-label="Close-up: beard line-up"></div><div><h3>Beard Grooming</h3><p>Shape, line and finish for the beard you actually have.</p><span class="px" contenteditable="true">Price — edit</span></div></div>
+<div class="cr"><div class="ph rv" data-slot="c4" data-label="Close-up: cut + beard"></div><div><h3>Haircut &amp; Beard</h3><p>Both done together, so the cut and beard read as one.</p><span class="px" contenteditable="true">Price — edit</span></div></div>
+<div class="cr"><div class="ph rv" data-slot="c5" data-label="Close-up: custom cut"></div><div><h3>Custom Haircut</h3><p>Bring a reference. Leave with it made to fit you.</p><span class="px" contenteditable="true">Price — edit</span></div></div></section>
+
+<section id="work" class="pad"><div class="hd"><h2>The work</h2><p>Fades, beards, transformations and the people who wear them.</p></div>
+<div class="gr">
+<div class="ph g1 rv" data-slot="w1" data-cap="Clean fade" data-label="Large: clean fade, side profile"></div>
+<div class="ph g2 rv" data-slot="w2" data-cap="Beard detail" data-label="Beard line detail"></div>
+<div class="ph g3 rv" data-slot="w3" data-cap="Client result" data-label="Client result"></div>
+<div class="ph g4 rv" data-slot="w4" data-cap="Before / after" data-label="Wide: before and after transformation"></div>
+<div class="ph g5 rv" data-slot="w5" data-cap="Technique" data-label="Technique: clipper work in motion"></div>
+<div class="ph g6 rv" data-slot="w6" data-cap="Texture" data-label="Texture / top detail"></div>
+<div class="ph g7 rv" data-slot="w7" data-cap="Finish" data-label="Finished look"></div></div></section>
+
+<section id="exp" class="pad"><div class="ph top rv" data-slot="e0" data-label="Studio / chair detail"></div>
+<h2>It’s not just where you get a cut. It’s where you belong.</h2>
+<div class="st"><div class="ph rv" data-slot="e1" data-label="Clients in the chair"></div><div class="ph rv" data-slot="e2" data-label="Personal moment"></div><div class="ph rv" data-slot="e3" data-label="Colleagues / community"></div></div>
+<p>The chair is where the conversation happens. Replace this line with Migue’s own words about his clients and community.</p></section>
+
+<section id="me"><div class="ph rv" data-slot="me" data-label="Large portrait of Migue"></div>
+<div class="t"><h2>Meet Migue.</h2>
+<p>A barber who specializes in fades and beard grooming, and who treats every cut as a job done once, done right. Precision, patience and close attention to detail are how he works.</p>
+<p>His story, background and credentials go here — in his own words, once confirmed.</p></div></section>
+
+<section id="book" class="pad"><h2>Your next look starts here.</h2>
+<a class="btn wa wa-l" href="#book">Book through WhatsApp</a>
+<p class="note" id="wn">WhatsApp number pending verification — set WA in the script.</p>
+<div class="info"><div><b>Location</b>Lehigh Acres, Florida</div><div><b>Instagram</b><a href="https://www.instagram.com/el_migue_barber_/" rel="noopener">@el_migue_barber_</a></div><div><b>Phone / WhatsApp</b><span id="ph">To be confirmed</span></div></div></section>
+
+<footer class="pad"><a class="mark" href="#hero">El Migue Barber</a>
+<div class="row"><div><a href="https://www.instagram.com/el_migue_barber_/" rel="noopener">Instagram</a><a class="wa-l" href="#book">WhatsApp</a><span>Lehigh Acres, FL</span></div>
+<div><a href="#craft">Craft</a><a href="#work">Work</a><a href="#me">Migue</a><a href="#book">Book</a></div>
+<span>© 2026 El Migue Barber</span></div></footer>
+
+<div id="stk"><a class="btn wa-l" href="#book">Book your appointment</a></div>
+
+<script>
+// ── EDIT HERE ───────────────────────────────────────────
+var WA = "";   // verified WhatsApp number, digits only with country code, e.g. "1XXXXXXXXXX"
+var IMG = {};  // photo slots → data: URIs or optimized images, e.g. IMG.hero = "data:image/jpeg;base64,..."
+// ────────────────────────────────────────────────────────
+document.querySelectorAll('[data-slot]').forEach(function(el){
+  var u=IMG[el.dataset.slot];
+  if(u){var i=new Image();i.alt=el.dataset.label||'';i.loading='lazy';i.decoding='async';i.src=u;el.appendChild(i);el.classList.add('on');}
+});
+if(WA){
+  var h='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Migue, I’d like to book an appointment.');
+  document.querySelectorAll('.wa-l').forEach(function(a){a.href=h;a.target='_blank';a.rel='noopener'});
+  document.getElementById('wn').style.display='none';
+  document.getElementById('ph').textContent='+'+WA;
+}
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</script>
+</body></html>
